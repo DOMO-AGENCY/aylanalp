@@ -1,0 +1,2536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nutrição Sem Fronteiras | Cardápios em Portugal — Aylana Mamede</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Serif+Display:ital@0;1&family=Montserrat:wght@400;500;600;700&family=Questrial&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #FAF7F0;
+      --brand: #265424;
+      --brand-mid: #1A3E18;
+      --brand-deep: #0F2A0F;
+      --brand-accent: #2F682B;
+      --sage: #B7D19E;
+      --sage-ink: #24401C;
+      --blush-box: #EAF1E6;
+      --hairline: #E2DDD2;
+      --cta: #56C868;
+      --cta-bevel: #329F43;
+      --cta-dark: #0F2A0F;
+      --cta-dark-bevel: #071507;
+      --ink-strong: #1C241B;
+      --ink: #333333;
+      --ink-muted: #585858;
+      --white: #FFFFFF;
+
+      --font-display: "Questrial", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "DM Serif Display", Georgia, serif;
+      --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-price: "Bricolage Grotesque", "Montserrat", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-display);
+      line-height: 1.45;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ==================== ANIMAÇÕES & EFEITOS (IDÊNTICOS À REFERÊNCIA) ==================== */
+    @keyframes soft-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .animate-soft-pulse {
+      animation: soft-pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes float-bounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 7px); }
+    }
+
+    @keyframes marquee-up {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+    @keyframes marquee-up-slow {
+      0% { transform: translateY(-50%); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Scroll Reveal seguro (visível por padrão caso sem scroll/print; anima suavemente via JS) */
+    .js-ready .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .js-ready .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Botão CTA 3D Chanfrado com Sombra Multicamada (exato da Ruama) */
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-width: 350px;
+      max-width: 100%;
+      height: 62px;
+      padding: 0 28px;
+      background: var(--cta);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 17px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      border-radius: 10px;
+      border: none;
+      border-bottom: 3px solid var(--cta-bevel);
+      border-right: 1.5px solid var(--cta-bevel);
+      box-shadow:
+        0 2.8px 6.2px rgba(50, 159, 67, 0.14),
+        0 11.8px 14px rgba(50, 159, 67, 0.18),
+        0 25px 24px rgba(50, 159, 67, 0.14);
+      transition: transform 0.22s ease, filter 0.22s ease, box-shadow 0.22s ease;
+    }
+    .cta-button:hover {
+      filter: brightness(1.05);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 32px -8px rgba(50, 159, 67, 0.55);
+    }
+    .cta-button:active {
+      transform: translateY(0) scale(0.99);
+    }
+    .cta-button svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .cta-button--contrast {
+      background: var(--cta-dark);
+      border-bottom-color: var(--cta-dark-bevel);
+      border-right-color: var(--cta-dark-bevel);
+      box-shadow: 0 16px 34px -10px rgba(15, 42, 15, 0.55);
+    }
+    .cta-button--contrast:hover {
+      box-shadow: 0 20px 38px -8px rgba(15, 42, 15, 0.7);
+    }
+
+    /* ==================== CAIXINHA PADRONIZADA "FALTA IMAGEM" ==================== */
+    .missing-img-box {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      padding: 24px 18px;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(38, 84, 36, 0.03),
+          rgba(38, 84, 36, 0.03) 12px,
+          rgba(38, 84, 36, 0.07) 12px,
+          rgba(38, 84, 36, 0.07) 24px
+        ),
+        #F2EFE6;
+      border: 2px dashed rgba(38, 84, 36, 0.38);
+      border-radius: 18px;
+      color: var(--brand-deep);
+    }
+    .missing-img-box--on-dark {
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.04),
+          rgba(255, 255, 255, 0.04) 12px,
+          rgba(255, 255, 255, 0.09) 12px,
+          rgba(255, 255, 255, 0.09) 24px
+        ),
+        rgba(255, 255, 255, 0.07);
+      border-color: rgba(183, 209, 158, 0.55);
+      color: #FFFFFF;
+    }
+    .missing-img-box svg {
+      width: 30px;
+      height: 30px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.6;
+      opacity: 0.75;
+    }
+    .missing-badge {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--brand-deep);
+      color: #FFFFFF;
+    }
+    .missing-img-box--on-dark .missing-badge {
+      background: var(--sage);
+      color: var(--brand-deep);
+    }
+    .missing-hint {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.78;
+      max-width: 240px;
+      line-height: 1.4;
+    }
+
+    /* ==================== MOBILE TOP BAR (< 1024px) ==================== */
+    .mobile-topbar {
+      display: none;
+      background: linear-gradient(90deg, var(--brand) 0%, var(--brand-deep) 100%);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      letter-spacing: 0.2px;
+    }
+
+    /* ==================== SEÇÃO 1: HERO STAGE (3 COLUNAS + HAND/TABLET OVERLAP) ==================== */
+    .hero-stage {
+      position: relative;
+      padding: 34px 0 0;
+      background: radial-gradient(circle at 50% 34%, #FFFFFF 0%, #FAF7F0 72%);
+      overflow: visible;
+      z-index: 5;
+    }
+    .hero-logo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .hero-logo-bar img.h-sym { height: 42px; width: auto; }
+    .hero-logo-bar img.h-word { height: 28px; width: auto; }
+
+    .hero-3col {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 300px 1fr 300px;
+      align-items: start;
+      gap: 20px;
+    }
+
+    /* Lateral Esquerda Hero: Foto real da Aylana sem fundo */
+    .hero-side-left {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding-top: 12px;
+    }
+    .hero-side-left img {
+      width: 268px;
+      height: auto;
+      object-fit: contain;
+      mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+    }
+
+    /* Centro Hero: Headline + Subheadline + CTA + Slot Mãos/Tablet sobrepondo a curva */
+    .hero-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: 43px;
+      font-weight: 400;
+      line-height: 1.09;
+      color: #2B2B2B;
+      max-width: 630px;
+      margin-bottom: 18px;
+    }
+    .hero-h1 span { color: var(--brand-accent); }
+    .hero-sub {
+      font-size: 20px;
+      line-height: 1.42;
+      color: #474747;
+      max-width: 565px;
+      margin-bottom: 26px;
+    }
+    .hero-sub span { color: var(--brand-accent); }
+
+    .hero-hands-slot {
+      width: 100%;
+      max-width: 490px;
+      height: 230px;
+      margin-top: 26px;
+      margin-bottom: -72px;
+      z-index: 8;
+      box-shadow: 0 26px 55px rgba(15, 42, 15, 0.16);
+      background: #FAF8F3;
+    }
+
+    /* Lateral Direita Hero: Capa oficial inclinada */
+    .hero-side-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 22px;
+      position: relative;
+    }
+    .hero-cover-tilt {
+      width: 228px;
+      border-radius: 10px;
+      overflow: hidden;
+      transform: rotate(7deg);
+      box-shadow: 0 26px 50px rgba(15, 42, 15, 0.24);
+      border: 2px solid #FFFFFF;
+    }
+
+    /* ==================== SEÇÃO 2: FAIXA CURVA VERDE FLORESTA + ÍNDICE BENTO 5 CARDS ==================== */
+    .curve-band-dark {
+      position: relative;
+      margin-top: 0;
+      color: #FFFFFF;
+      z-index: 3;
+    }
+    .svg-wave-top,
+    .svg-wave-bottom {
+      display: block;
+      width: 100%;
+      height: 110px;
+      overflow: hidden;
+    }
+    .svg-wave-top svg,
+    .svg-wave-bottom svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .curve-dark-body {
+      position: relative;
+      background: linear-gradient(180deg, var(--brand) 0%, var(--brand-mid) 58%, var(--brand-deep) 100%);
+      padding: 40px 0 64px;
+    }
+
+    /* 9 Linhas Verticais Tracejadas Decorativas (idêntico à Ruama) */
+    .dashed-guides {
+      position: absolute;
+      inset: 30px 10% 30px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      opacity: 0.16;
+      z-index: 1;
+    }
+    .dashed-guides span {
+      width: 1px;
+      height: 100%;
+      border-left: 1px dashed #FFFFFF;
+    }
+
+    /* Botão Circular Scroll-Down Bouncing */
+    .scroll-down-circle {
+      position: absolute;
+      top: 58px;
+      left: 50%;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      border: 3px solid var(--canvas);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(15, 42, 15, 0.45);
+      z-index: 9;
+      animation: float-bounce 2.2s ease-in-out infinite;
+    }
+    .scroll-down-circle svg {
+      width: 22px;
+      height: 22px;
+      stroke: #FFFFFF;
+      fill: none;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: center;
+      gap: 44px;
+      margin-bottom: 64px;
+    }
+    .problem-h2 {
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1.16;
+      letter-spacing: -0.8px;
+      margin-bottom: 18px;
+    }
+    .empathy-pill {
+      display: inline-block;
+      background: var(--sage);
+      color: var(--sage-ink);
+      font-size: 19px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+      line-height: 1.3;
+    }
+    .problem-p {
+      font-size: 21px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 470px;
+    }
+    .problem-mockup-slot {
+      min-height: 350px;
+    }
+
+    .index-header {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 32px;
+      font-size: 32px;
+      line-height: 1.16;
+      font-weight: 400;
+    }
+
+    /* 5-Card Bento Index Grid (3 em cima + 1 + 1 duplo embaixo — idêntico à Ruama) */
+    .bento-5-index {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .idx-card {
+      background: #FFFFFF;
+      color: var(--ink-strong);
+      border-radius: 14px;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease;
+    }
+    .idx-card:hover { transform: translateY(-3px); }
+    .idx-card--featured {
+      grid-column: span 2;
+      background: var(--sage);
+      color: var(--brand-deep);
+      box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.28);
+    }
+    .idx-num {
+      font-family: var(--font-serif);
+      font-size: 52px;
+      line-height: 1;
+      color: var(--brand-accent);
+    }
+    .idx-card--featured .idx-num { color: var(--brand-deep); }
+    .idx-kicker {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: #666666;
+      display: block;
+    }
+    .idx-card--featured .idx-kicker { color: var(--sage-ink); }
+    .idx-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      line-height: 1.1;
+    }
+
+    /* Subseção Split pós-curva */
+    .post-curve-split {
+      padding: 56px 0 72px;
+    }
+    .split-2col {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 48px;
+    }
+    .split-h3 {
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      color: #212121;
+      margin-bottom: 18px;
+    }
+    .split-p {
+      font-size: 21px;
+      line-height: 1.45;
+      color: #333333;
+      margin-bottom: 28px;
+    }
+
+    /* ==================== SEÇÃO 3: PARA QUEM É (FOTO ESQUERDA + 5 BULLETS DIREITA) ==================== */
+    .sec-bullets {
+      padding: 44px 0 76px;
+    }
+    .sec-bullets-h2 {
+      text-align: center;
+      font-size: 42px;
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--brand-accent);
+      max-width: 620px;
+      margin: 0 auto 48px;
+    }
+    .bullets-grid {
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      align-items: center;
+      gap: 56px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .bullets-photo-slot {
+      height: 640px;
+      border: 1.5px solid var(--brand-accent);
+      border-radius: 20px;
+      box-shadow: 0 30px 70px -30px rgba(15, 42, 15, 0.25);
+    }
+    .bullet-items {
+      list-style: none;
+      display: grid;
+      gap: 22px;
+      margin-bottom: 26px;
+    }
+    .bullet-items li {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 21px;
+      line-height: 1.35;
+      color: #1F1F1F;
+    }
+    .bullet-items li span.hl { color: var(--brand-accent); }
+    .bullet-check-circle {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 50%;
+      background: var(--blush-box);
+      border: 1.5px solid rgba(47, 104, 43, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bullet-check-circle svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--brand-accent);
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .bullets-summary {
+      font-size: 19.5px;
+      color: #212121;
+      margin-bottom: 26px;
+      line-height: 1.45;
+    }
+    .bullets-summary strong {
+      color: var(--brand-accent);
+      font-weight: 400;
+    }
+
+    /* ==================== SEÇÃO 4 & 10: TRUST STRIP ==================== */
+    .trust-strip-wrap {
+      padding: 12px 24px;
+    }
+    .trust-strip {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, var(--brand) 0%, var(--brand-deep) 100%);
+      border-radius: 10px;
+      padding: 18px 28px;
+      box-shadow: 0 16px 40px -18px rgba(15, 42, 15, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      align-items: center;
+      gap: 18px;
+      color: #FFFFFF;
+    }
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .trust-item svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--sage);
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ==================== SEÇÃO 5: CARROSSEL 3-UP INTERATIVO ==================== */
+    .sec-carousel {
+      padding: 68px 0 56px;
+    }
+    .carousel-head {
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto 38px;
+    }
+    .carousel-head h2 {
+      font-size: 35px;
+      font-weight: 400;
+      color: #3A3A3A;
+      letter-spacing: -0.8px;
+      margin-bottom: 10px;
+    }
+    .carousel-head p {
+      font-size: 21px;
+      color: var(--ink-muted);
+    }
+    .carousel-outer {
+      position: relative;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 46px;
+    }
+    .carousel-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 20px;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .carousel-slide {
+      flex: 0 0 calc((100% - 40px) / 3);
+      height: 400px;
+      border-radius: 18px;
+      box-shadow: 0 22px 50px -28px rgba(15, 42, 15, 0.28);
+    }
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(38, 84, 36, 0.28);
+      background: #FFFFFF;
+      color: var(--brand-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, color 0.2s ease;
+      z-index: 4;
+    }
+    .carousel-nav:hover {
+      background: var(--brand-accent);
+      color: #FFFFFF;
+    }
+    .carousel-nav--prev { left: 0; }
+    .carousel-nav--next { right: 0; }
+    .carousel-nav svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ==================== SEÇÃO 6: FAIXA CURVA VERDE-SÁLVIA + 4 PILARES + MOCKUP CENTRAL ==================== */
+    .curve-band-sage {
+      position: relative;
+      margin: 24px 0 36px;
+    }
+    .curve-sage-body {
+      position: relative;
+      background: var(--sage);
+      color: var(--sage-ink);
+      padding: 28px 0 48px;
+    }
+    .solid-guides {
+      position: absolute;
+      inset: 20px 10% 20px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      opacity: 0.24;
+    }
+    .solid-guides span {
+      width: 1px;
+      height: 100%;
+      background: #FFFFFF;
+    }
+    .sage-3col {
+      display: grid;
+      grid-template-columns: 1fr 390px 1fr;
+      align-items: center;
+      gap: 28px;
+    }
+    .sage-feat-col {
+      display: grid;
+      gap: 44px;
+      text-align: center;
+    }
+    .sage-feat-item h3 {
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.08;
+      margin: 8px 0 8px;
+      color: var(--sage-ink);
+    }
+    .sage-feat-item p {
+      font-size: 18.5px;
+      line-height: 1.35;
+      color: var(--sage-ink);
+      opacity: 0.9;
+    }
+    .sage-mini-check {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--sage-ink);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sage-mini-check svg {
+      width: 14px;
+      height: 14px;
+      stroke: #FFFFFF;
+      fill: none;
+      stroke-width: 2.5;
+    }
+    .sage-center-slot {
+      height: 340px;
+      background: rgba(255, 255, 255, 0.55);
+      border-color: rgba(36, 64, 28, 0.45);
+      box-shadow: 0 28px 55px -20px rgba(15, 42, 15, 0.28);
+    }
+    .sage-cta-overlap {
+      display: flex;
+      justify-content: center;
+      margin-top: -32px;
+      position: relative;
+      z-index: 6;
+    }
+
+    /* ==================== SEÇÃO 7: BÔNUS EXCLUSIVOS INTERATIVOS (HOVER/CLICK TROCA IMAGEM) ==================== */
+    .sec-bonus {
+      padding: 72px 0 80px;
+    }
+    .bonus-split-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      margin-bottom: 44px;
+      flex-wrap: wrap;
+    }
+    .eyebrow-line {
+      width: 44px;
+      height: 1.5px;
+      background: var(--brand-deep);
+      margin-bottom: 14px;
+    }
+    .eyebrow-label {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 10px;
+    }
+    .bonus-h2 {
+      font-size: 48px;
+      font-weight: 400;
+      line-height: 1.06;
+      color: var(--ink-strong);
+    }
+    .bonus-header-desc {
+      font-family: var(--font-sans);
+      font-size: 17.5px;
+      font-weight: 500;
+      color: #5C665B;
+      max-width: 470px;
+      line-height: 1.55;
+    }
+
+    .interactive-showcase {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .showcase-preview {
+      height: 540px;
+      position: relative;
+    }
+    .showcase-panel {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+    .showcase-panel.is-active {
+      display: flex;
+    }
+
+    .showcase-list {
+      border-bottom: 1px solid var(--hairline);
+    }
+    .showcase-row {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-top: 1px solid var(--hairline);
+      padding: 26px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      text-align: left;
+      transition: background 0.2s ease;
+    }
+    .showcase-row-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 22px;
+    }
+    .showcase-idx {
+      font-family: var(--font-display);
+      font-size: 34px;
+      line-height: 1;
+      color: var(--brand-accent);
+      min-width: 44px;
+    }
+    .showcase-title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      color: var(--ink-strong);
+      margin-bottom: 5px;
+      transition: color 0.2s ease;
+    }
+    .showcase-sub {
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #626D61;
+      line-height: 1.45;
+    }
+    .showcase-arrow {
+      width: 22px;
+      height: 22px;
+      stroke: var(--ink-strong);
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+      transition: transform 0.22s ease, stroke 0.22s ease;
+    }
+    .showcase-row:hover .showcase-title,
+    .showcase-row.is-active .showcase-title {
+      color: var(--brand-accent);
+    }
+    .showcase-row:hover .showcase-arrow,
+    .showcase-row.is-active .showcase-arrow {
+      transform: translate(4px, -4px);
+      stroke: var(--brand-accent);
+    }
+
+    /* Card Destaque Escuro (igual ao "Segredos da Nutri" da Ruama) */
+    .dark-secret-card {
+      margin-top: 26px;
+      background: var(--brand-deep);
+      border-radius: 20px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: #FAFAF2;
+    }
+    .dark-secret-icon {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      border-radius: 14px;
+      background: rgba(250, 250, 242, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dark-secret-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--sage);
+      fill: none;
+      stroke-width: 1.9;
+    }
+    .dark-secret-kicker {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 4px;
+    }
+    .dark-secret-title {
+      font-size: 22px;
+      line-height: 1.25;
+    }
+
+    .value-anchor-bar {
+      margin-top: 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+    }
+    .value-anchor-line {
+      font-size: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .value-strike {
+      color: #C63D3D;
+      text-decoration: line-through;
+    }
+    .gratis-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 16px;
+      background: var(--sage);
+      color: var(--brand-deep);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 800;
+      border-radius: 8px;
+    }
+
+    /* ==================== SEÇÃO 8: MARQUEE VERTICAL INFINITO DE 3 COLUNAS ==================== */
+    .sec-marquee {
+      padding: 64px 0 76px;
+    }
+    .marquee-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 40px;
+    }
+    .outline-pill {
+      display: inline-block;
+      border: 1px solid rgba(47, 104, 43, 0.35);
+      color: var(--brand-accent);
+      padding: 5px 16px;
+      border-radius: 8px;
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+    .marquee-header h2 {
+      font-size: 44px;
+      font-weight: 400;
+      color: #2E2E2E;
+      margin-bottom: 10px;
+    }
+    .marquee-header p {
+      font-size: 20px;
+      color: var(--ink-muted);
+    }
+
+    .marquee-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      height: 560px;
+      overflow: hidden;
+      mask-image: linear-gradient(transparent, black 16%, black 84%, transparent);
+      -webkit-mask-image: linear-gradient(transparent, black 16%, black 84%, transparent);
+    }
+    .marquee-col {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .marquee-col--1 { animation: marquee-up 28s linear infinite; }
+    .marquee-col--2 { animation: marquee-up-slow 34s linear infinite; }
+    .marquee-col--3 { animation: marquee-up 31s linear infinite; }
+    .marquee-grid:hover .marquee-col { animation-play-state: paused; }
+
+    .t-card {
+      background: #FFFFFF;
+      border-radius: 22px;
+      border: 1px solid rgba(38, 84, 36, 0.12);
+      box-shadow: 0 18px 40px -24px rgba(15, 42, 15, 0.22);
+      padding: 26px;
+    }
+    .t-quote {
+      font-size: 18px;
+      line-height: 1.45;
+      color: #333333;
+      margin-bottom: 18px;
+    }
+    .t-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .t-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--blush-box);
+      color: var(--brand-deep);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .t-name { font-size: 17px; color: #2B2B2B; }
+    .t-city { font-size: 14px; color: var(--brand-accent); opacity: 0.85; }
+
+    /* ==================== SEÇÃO 9: OFERTA & PREÇO + CRONÔMETRO AO VIVO ==================== */
+    .sec-offer {
+      padding: 64px 0 56px;
+    }
+    .offer-top-head {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .offer-top-head h3 {
+      font-size: 48px;
+      font-weight: 400;
+      color: #2E2E2E;
+      line-height: 1.1;
+    }
+    .offer-top-head p {
+      font-size: 38px;
+      color: var(--brand-accent);
+      margin-top: 4px;
+    }
+
+    .offer-2col {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 52px;
+      align-items: center;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .offer-stack-h2 {
+      font-size: 46px;
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      color: var(--brand-accent);
+      margin-bottom: 14px;
+    }
+    .offer-stack-sub {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      color: #5F5F5F;
+      margin-bottom: 24px;
+    }
+    .offer-checklist {
+      list-style: none;
+      display: grid;
+      gap: 15px;
+    }
+    .offer-checklist li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 21px;
+      color: var(--brand-deep);
+    }
+    .offer-checklist li s {
+      color: #C93B3B;
+      font-size: 18px;
+      margin-left: 4px;
+    }
+    .mini-dot-check {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mini-dot-check svg {
+      width: 12px;
+      height: 12px;
+      stroke: #FFFFFF;
+      fill: none;
+      stroke-width: 2.6;
+    }
+
+    /* Card de Preço Gradiente com Cantoneiras Externas */
+    .pricing-card {
+      position: relative;
+      background: linear-gradient(180deg, var(--brand) 0%, var(--brand-deep) 100%);
+      border-radius: 24px;
+      padding: 46px 36px 38px;
+      color: #FFFFFF;
+      text-align: center;
+      box-shadow: 0 38px 76px -28px rgba(15, 42, 15, 0.6);
+    }
+    .pricing-card::before,
+    .pricing-card::after {
+      content: "";
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      pointer-events: none;
+    }
+    .pricing-card::before {
+      top: -10px;
+      right: -10px;
+      border-top: 2px solid var(--brand-accent);
+      border-right: 2px solid var(--brand-accent);
+      border-top-right-radius: 18px;
+    }
+    .pricing-card::after {
+      bottom: -10px;
+      left: -10px;
+      border-bottom: 2px solid var(--brand-accent);
+      border-left: 2px solid var(--brand-accent);
+      border-bottom-left-radius: 18px;
+    }
+
+    .price-from {
+      font-size: 23px;
+      opacity: 0.92;
+      margin-bottom: 6px;
+    }
+    .price-giant {
+      font-family: var(--font-price);
+      font-size: 82px;
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -2px;
+      margin-bottom: 8px;
+    }
+    .price-cash {
+      font-size: 23px;
+      margin-bottom: 26px;
+      opacity: 0.95;
+    }
+    .price-daily {
+      font-size: 19px;
+      margin-top: 14px;
+      color: var(--sage);
+    }
+
+    .payment-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 26px;
+    }
+    .pay-tag {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .timer-box {
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 20px;
+    }
+    .timer-title {
+      font-size: 20px;
+      color: #67D978;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .timer-grid {
+      display: inline-flex;
+      gap: 22px;
+      margin-bottom: 12px;
+    }
+    .timer-cell strong {
+      display: block;
+      font-family: var(--font-price);
+      font-size: 30px;
+      line-height: 1;
+    }
+    .timer-cell span {
+      font-size: 14px;
+      opacity: 0.78;
+    }
+    .timer-note {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      opacity: 0.78;
+      max-width: 430px;
+      margin: 0 auto;
+      line-height: 1.45;
+    }
+
+    .guarantee-text {
+      max-width: 780px;
+      margin: 28px auto 0;
+      text-align: center;
+      font-size: 19.5px;
+      line-height: 1.55;
+      color: #555555;
+      padding: 0 24px;
+    }
+    .guarantee-text span { color: var(--brand-accent); }
+
+    /* ==================== SEÇÃO 11: BIO AYLANA COM GLASSMORPHISM CARD ==================== */
+    .sec-bio {
+      padding: 72px 0;
+    }
+    .bio-stage {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      background: linear-gradient(125deg, #E8EFE2 0%, #D7E4CE 100%);
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .bio-glass-card {
+      background: rgba(255, 255, 255, 0.66);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 30px;
+      padding: 38px 40px;
+      box-shadow: 0 18px 40px -20px rgba(15, 42, 15, 0.18);
+    }
+    .bio-glass-card h2 {
+      font-family: var(--font-serif);
+      font-size: 44px;
+      font-weight: 400;
+      color: var(--brand-accent);
+      margin-bottom: 16px;
+      line-height: 1.08;
+    }
+    .bio-glass-card p {
+      font-family: var(--font-sans);
+      font-size: 16.5px;
+      line-height: 1.75;
+      color: #1F261F;
+      margin-bottom: 14px;
+    }
+    .bio-glass-card p:last-child { margin-bottom: 0; }
+    .bio-glass-card strong { color: var(--brand-deep); }
+
+    .bio-photo-wrap {
+      position: relative;
+      height: 100%;
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+    }
+    .bio-photo-slot {
+      flex: 1;
+      min-height: 430px;
+      background: rgba(255, 255, 255, 0.55);
+    }
+    .insta-float-chip {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: #FFFFFF;
+      border-radius: 999px;
+      padding: 10px 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 14px 30px rgba(15, 42, 15, 0.18);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--brand-deep);
+    }
+    .insta-float-chip img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    /* ==================== SEÇÃO 12: FAQ ACCORDION INTERATIVO ==================== */
+    .sec-faq {
+      padding: 56px 0 88px;
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 56px;
+      align-items: start;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .faq-photo-slot {
+      height: 680px;
+    }
+    .faq-h2 {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      font-weight: 400;
+      color: #3A3A3A;
+      margin-bottom: 24px;
+    }
+    .faq-list {
+      border-top: 1px solid var(--hairline);
+      margin-bottom: 32px;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--hairline);
+    }
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+    }
+    .faq-q-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .faq-icon-circle {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .faq-icon-circle svg {
+      width: 21px;
+      height: 21px;
+      stroke: var(--brand-accent);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .faq-question {
+      font-family: var(--font-sans);
+      font-size: 18.5px;
+      font-weight: 600;
+      color: #3A3A3A;
+      line-height: 1.35;
+    }
+    .faq-plus {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+    }
+    .faq-plus::before,
+    .faq-plus::after {
+      content: "";
+      position: absolute;
+      background: #8E877E;
+      transition: transform 0.24s ease, opacity 0.24s ease;
+    }
+    .faq-plus::before {
+      top: 10px;
+      left: 3px;
+      right: 3px;
+      height: 2px;
+    }
+    .faq-plus::after {
+      left: 10px;
+      top: 3px;
+      bottom: 3px;
+      width: 2px;
+    }
+    .faq-item.is-open .faq-plus::after {
+      opacity: 0;
+      transform: rotate(90deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+    .faq-answer-inner {
+      padding: 0 24px 20px 68px;
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: #5F5A54;
+    }
+
+    /* ==================== SEÇÃO 13: FOOTER ==================== */
+    .footer-bar {
+      background: linear-gradient(90deg, var(--brand) 0%, var(--brand-deep) 100%);
+      color: #FFFFFF;
+      padding: 22px 24px;
+    }
+    .footer-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 20px;
+    }
+    .footer-bar-inner img { height: 22px; width: auto; }
+    .footer-sub {
+      text-align: center;
+      padding: 16px 24px 26px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: #555555;
+      max-width: 860px;
+      margin: 0 auto;
+      line-height: 1.55;
+    }
+
+    /* ==================== RESPONSIVO MOBILE & TABLET ==================== */
+    @media (max-width: 1023px) {
+      .mobile-topbar { display: block; }
+      .hero-3col {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .hero-side-left { order: 2; padding-top: 0; }
+      .hero-center { order: 1; }
+      .hero-side-right { display: none; }
+      .hero-h1 { font-size: 30px; }
+      .hero-sub { font-size: 16.5px; }
+      .cta-button { min-width: 280px; width: 100%; max-width: 360px; height: 54px; font-size: 15px; }
+      .hero-hands-slot { margin-bottom: -44px; height: 190px; }
+
+      .problem-grid,
+      .split-2col,
+      .bullets-grid,
+      .sage-3col,
+      .interactive-showcase,
+      .offer-2col,
+      .bio-stage,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+      .bento-5-index { grid-template-columns: 1fr 1fr; }
+      .idx-card--featured { grid-column: span 2; }
+      .bullets-photo-slot { height: 420px; }
+      .carousel-slide { flex: 0 0 100%; height: 340px; }
+      .marquee-grid { grid-template-columns: 1fr; height: 460px; }
+      .marquee-col--2, .marquee-col--3 { display: none; }
+      .bio-stage { padding: 24px; }
+      .bio-glass-card { padding: 26px 22px; }
+      .faq-photo-slot { height: 380px; }
+      .price-giant { font-size: 58px; }
+      .offer-top-head h3 { font-size: 34px; }
+      .offer-top-head p { font-size: 26px; }
+    }
+
+    @media (max-width: 560px) {
+      .bento-5-index { grid-template-columns: 1fr; }
+      .idx-card--featured { grid-column: span 1; }
+      .faq-answer-inner { padding-left: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra Superior Mobile (idêntica ao AppMobile da referência) -->
+  <div class="mobile-topbar">
+    Cardápios estratégicos para brasileiros alcançarem seus objetivos em Portugal
+  </div>
+
+  <!-- ==================== SEÇÃO 1: HERO STAGE ==================== -->
+  <header class="hero-stage">
+    <div class="hero-logo-bar">
+      <img class="h-sym" src="assets/simbolo-verde-escuro.png" alt="Símbolo Aylana Mamede" />
+      <img class="h-word" src="assets/logo-verde.png" alt="Aylana Mamede" />
+    </div>
+
+    <div class="hero-3col">
+      <!-- Lateral Esquerda: Foto Real da Aylana sem fundo (já enviada) -->
+      <div class="hero-side-left">
+        <img src="assets/aylana-cutout.png" alt="Aylana Mamede — Nutricionista em Portugal" />
+      </div>
+
+      <!-- Centro: Headline + Subheadline + Botão 3D + Slot Mãos/Tablet -->
+      <div class="hero-center">
+        <h1 class="hero-h1">
+          <span>Chega de perder seus resultados </span>morando em Portugal por não saber o que comprar!
+        </h1>
+        <p class="hero-sub">
+          Com o guia <span>Nutrição Sem Fronteiras</span> da Nutri Aylana Mamede, você recebe cardápios prontos e adaptados ao supermercado português para manter sua rotina <span>sem depender de importados caros.</span>
+        </p>
+
+        <a href="#oferta" class="cta-button">
+          <span>QUERO MEU CARDÁPIO EM PORTUGAL!</span>
+          <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7v10H7"/></svg>
+        </a>
+
+        <!-- Slot 01: Mãos segurando tablet (equivalente ao maos2.webp da Ruama) -->
+        <div class="missing-img-box hero-hands-slot">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span class="missing-badge">Falta imagem · Slot 01</span>
+          <span class="missing-hint">Mockup mãos segurando tablet com o cardápio aberto (PNG sem fundo · ~580×380px)</span>
+        </div>
+      </div>
+
+      <!-- Lateral Direita: Capa Oficial Real enviada -->
+      <div class="hero-side-right">
+        <div class="hero-cover-tilt">
+          <img src="assets/capa-cardapio.jpg" alt="Capa Cardápio Emagrecimento — Aylana Mamede" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SEÇÃO 2: FAIXA CURVA ESCURA + ÍNDICE 5 CARDS + SUBSEÇÃO SPLIT ==================== -->
+  <section class="curve-band-dark">
+    <!-- Botão Circular Bouncing no encontro da curva -->
+    <a href="#indice-cardapios" class="scroll-down-circle" aria-label="Rolar para baixo">
+      <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </a>
+
+    <!-- Curva Côncava Superior -->
+    <div class="svg-wave-top" aria-hidden="true">
+      <svg viewBox="0 0 1920 180" preserveAspectRatio="none">
+        <path d="M0 15 C600 165 1320 165 1920 15 L1920 180 L0 180 Z" fill="#265424"/>
+      </svg>
+    </div>
+
+    <div class="curve-dark-body" id="indice-cardapios">
+      <div class="dashed-guides" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="container">
+        <!-- 2 Colunas: Dor/Identificação + Mockup 2 iPads -->
+        <div class="problem-grid reveal">
+          <div>
+            <h2 class="problem-h2">
+              Você já entrou no mercado em Portugal e travou sem reconhecer metade das prateleiras?
+            </h2>
+            <div class="empathy-pill">
+              Eu sei como é — eu também passei por isso quando cheguei aqui!
+            </div>
+            <p class="problem-p">
+              Você não falhou: a sua dieta do Brasil apenas ficou sem tradução. Criei este material educativo com cardápios completos e substituições exatas para você saber o que comprar e como montar cada refeição em Portugal.
+            </p>
+          </div>
+
+          <!-- Slot 02: Mockup 2 iPads abertos -->
+          <div class="missing-img-box missing-img-box--on-dark problem-mockup-slot">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span class="missing-badge">Falta imagem · Slot 02</span>
+            <span class="missing-hint">Mockup 3D de 2 iPads + Apple Pencil mostrando páginas internas do cardápio (~640×400px)</span>
+          </div>
+        </div>
+
+        <!-- Bento Grid de 5 Cards (os 4 cardápios + Guia Brasil-Portugal) -->
+        <h3 class="index-header reveal">
+          Você recebe os 4 cardápios estratégicos prontos + o sistema completo de adaptação ao supermercado português
+        </h3>
+
+        <div class="bento-5-index reveal">
+          <div class="idx-card">
+            <span class="idx-num">1.</span>
+            <div>
+              <span class="idx-kicker">Cardápio completo para</span>
+              <div class="idx-title">Emagrecimento</div>
+            </div>
+          </div>
+
+          <div class="idx-card">
+            <span class="idx-num">2.</span>
+            <div>
+              <span class="idx-kicker">Cardápio completo para</span>
+              <div class="idx-title">Ganho de Massa</div>
+            </div>
+          </div>
+
+          <div class="idx-card">
+            <span class="idx-num">3.</span>
+            <div>
+              <span class="idx-kicker">Sabor brasileiro</span>
+              <div class="idx-title">Sem Lactose</div>
+            </div>
+          </div>
+
+          <div class="idx-card">
+            <span class="idx-num">4.</span>
+            <div>
+              <span class="idx-kicker">Prático e seguro</span>
+              <div class="idx-title">Sem Glúten</div>
+            </div>
+          </div>
+
+          <div class="idx-card idx-card--featured">
+            <span class="idx-num">5.</span>
+            <div>
+              <span class="idx-kicker">Incluso em todos os objetivos</span>
+              <div class="idx-title">Guia de Substituições Brasil ↔ Portugal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Curva Convexa Inferior -->
+    <div class="svg-wave-bottom" aria-hidden="true">
+      <svg viewBox="0 0 1920 170" preserveAspectRatio="none">
+        <path d="M0 0 L1920 0 L1920 155 C1440 25 480 25 0 155 Z" fill="#0F2A0F"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Subseção Split pós-curva (Leque de 3 Tablets à Esquerda + Copy à Direita) -->
+  <section class="post-curve-split">
+    <div class="container">
+      <div class="split-2col reveal">
+        <!-- Slot 03: Leque de 3 tablets/capas -->
+        <div class="missing-img-box" style="min-height: 390px;">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span class="missing-badge">Falta imagem · Slot 03</span>
+          <span class="missing-hint">Leque de 3 tablets mostrando as outras capas (Ganho de Massa, Sem Lactose, Sem Glúten · ~600×460px)</span>
+        </div>
+
+        <div>
+          <h3 class="split-h3">
+            Comer bem em Portugal não precisa ser caro nem complicado.
+          </h3>
+          <p class="split-p">
+            Em vez de gastar uma fortuna caçando produto brasileiro importado ou comer qualquer coisa na correria, você traduz o seu objetivo para o que já existe nas prateleiras daqui — com prazer, variedade e lista de compras pronta.
+          </p>
+          <a href="#oferta" class="cta-button">
+            <span>QUERO TRADUZIR MINHA ROTINA!</span>
+            <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7v10H7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SEÇÃO 3: PARA QUEM É (FOTO VERTICAL + 5 BULLETS) ==================== -->
+  <section class="sec-bullets">
+    <div class="container">
+      <h2 class="sec-bullets-h2 reveal">
+        A Nutri preparou este guia completo para você que:
+      </h2>
+
+      <div class="bullets-grid reveal">
+        <!-- Slot 04: Foto Vertical da Aylana -->
+        <div class="missing-img-box bullets-photo-slot">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span class="missing-badge">Falta imagem · Slot 04</span>
+          <span class="missing-hint">Foto retrato vertical da Aylana (~524×700px)</span>
+        </div>
+
+        <div>
+          <ul class="bullet-items">
+            <li>
+              <span class="bullet-check-circle"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Está de mala pronta para Portugal e tem medo de <span class="hl">perder todo o progresso da dieta</span> ao chegar;</span>
+            </li>
+            <li>
+              <span class="bullet-check-circle"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Já mora em Portugal, mas ainda <span class="hl">não sabe onde achar equivalentes</span> para os alimentos que usava no Brasil;</span>
+            </li>
+            <li>
+              <span class="bullet-check-circle"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Quer <span class="hl">emagrecer ou ganhar massa</span> com alimentos acessíveis do supermercado português;</span>
+            </li>
+            <li>
+              <span class="bullet-check-circle"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Não tem tempo para planejar e quer <span class="hl">cardápio montado por refeição</span> + lista de compras pronta;</span>
+            </li>
+            <li>
+              <span class="bullet-check-circle"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Tem restrição alimentar (<span class="hl">sem lactose ou sem glúten</span>) e precisa se alimentar com segurança por aqui.</span>
+            </li>
+          </ul>
+
+          <p class="bullets-summary">
+            São 4 cardápios completos com café da manhã, almoço, lanches e jantar pensados para a sua vida real: <strong>PRÁTICOS E ACESSÍVEIS</strong>.
+          </p>
+
+          <a href="#oferta" class="cta-button">
+            <span>QUERO ESCOLHER MEU CARDÁPIO!</span>
+            <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7v10H7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SEÇÃO 4: TRUST STRIP #1 ==================== -->
+  <div class="trust-strip-wrap reveal">
+    <div class="trust-strip">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 6 6 .9-4.5 4.3 1.1 6.3L12 16.5 6.4 19.5l1.1-6.3L3 8.9 9 8z"/></svg>
+        <span>Material Educativo</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Compra Segura</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Acesso Imediato em PDF</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Privacidade Protegida</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        <span>7 Dias de Garantia</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SEÇÃO 5: CARROSSEL 3-UP INTERATIVO ==================== -->
+  <section class="sec-carousel">
+    <div class="container">
+      <div class="carousel-head reveal">
+        <h2>Refeições reais pensadas para a rotina de brasileiros em Portugal</h2>
+        <p>Café da manhã, almoço, lanches e jantar com ingredientes que você encontra em qualquer mercado daqui!</p>
+      </div>
+
+      <div class="carousel-outer reveal">
+        <button type="button" class="carousel-nav carousel-nav--prev" id="car-prev" aria-label="Anterior">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="car-track">
+            <div class="missing-img-box carousel-slide">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Slot 05</span>
+              <span class="missing-hint">Foto 1 do Carrossel (Prato / rotina da Aylana em Portugal · 400×425px)</span>
+            </div>
+
+            <div class="missing-img-box carousel-slide">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Slot 06</span>
+              <span class="missing-hint">Foto 2 do Carrossel (Refeição / compras no mercado português · 400×425px)</span>
+            </div>
+
+            <div class="missing-img-box carousel-slide">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Slot 07</span>
+              <span class="missing-hint">Foto 3 do Carrossel (Lanche / opção sem lactose ou sem glúten · 400×425px)</span>
+            </div>
+
+            <div class="missing-img-box carousel-slide">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Slot 08</span>
+              <span class="missing-hint">Foto 4 do Carrossel (Preparação prática do cardápio · 400×425px)</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="carousel-nav carousel-nav--next" id="car-next" aria-label="Próximo">
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SEÇÃO 6: FAIXA CURVA VERDE-SÁLVIA + MOCKUP CENTRAL ==================== -->
+  <section class="curve-band-sage">
+    <div class="svg-wave-top" aria-hidden="true">
+      <svg viewBox="0 0 1920 150" preserveAspectRatio="none">
+        <path d="M0 20 C520 130 1400 130 1920 20 L1920 150 L0 150 Z" fill="#B7D19E"/>
+      </svg>
+    </div>
+
+    <div class="curve-sage-body">
+      <div class="solid-guides" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="container">
+        <div class="sage-3col reveal">
+          <!-- Coluna Esquerda -->
+          <div class="sage-feat-col">
+            <div class="sage-feat-item">
+              <span class="sage-mini-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <h3>Ingredientes 100% daqui</h3>
+              <p>Tudo encontrado facilmente nos supermercados de Portugal.</p>
+            </div>
+            <div class="sage-feat-item">
+              <span class="sage-mini-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <h3>Prático para o dia a dia</h3>
+              <p>Refeições possíveis de repetir mesmo na rotina corrida.</p>
+            </div>
+          </div>
+
+          <!-- Centro: Slot 09 (iPhone deitado/inclinado) -->
+          <div class="missing-img-box sage-center-slot">
+            <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span class="missing-badge">Falta imagem · Slot 09</span>
+            <span class="missing-hint">Mockup iPhone inclinado exibindo o PDF aberto (PNG sem fundo · ~480×360px)</span>
+          </div>
+
+          <!-- Coluna Direita -->
+          <div class="sage-feat-col">
+            <div class="sage-feat-item">
+              <span class="sage-mini-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <h3>Sabor brasileiro</h3>
+              <p>Adaptação inteligente sem abrir mão do prazer à mesa.</p>
+            </div>
+            <div class="sage-feat-item">
+              <span class="sage-mini-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <h3>4 Objetivos prontos</h3>
+              <p>Emagrecimento, Ganho de Massa, Sem Lactose e Sem Glúten.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="svg-wave-bottom" aria-hidden="true">
+      <svg viewBox="0 0 1920 140" preserveAspectRatio="none">
+        <path d="M0 0 L1920 0 L1920 125 C1420 30 500 30 0 125 Z" fill="#B7D19E"/>
+      </svg>
+    </div>
+
+    <div class="sage-cta-overlap">
+      <a href="#oferta" class="cta-button cta-button--contrast">
+        <span>QUERO MEUS CARDÁPIOS AGORA!</span>
+        <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7v10H7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== SEÇÃO 7: POR DENTRO DO MATERIAL + BÔNUS INTERATIVOS ==================== -->
+  <section class="sec-bonus">
+    <div class="container">
+      <div class="bonus-split-header reveal">
+        <div>
+          <div class="eyebrow-line"></div>
+          <div class="eyebrow-label">Por dentro do material + 2 Bônus Exclusivos</div>
+          <h2 class="bonus-h2">O Método Tradução Alimentar</h2>
+        </div>
+        <p class="bonus-header-desc">
+          Passe o mouse ou clique em cada etapa abaixo para ver tudo o que acompanha os seus cardápios para destravar sua alimentação em Portugal desde a primeira compra.
+        </p>
+      </div>
+
+      <div class="interactive-showcase reveal">
+        <!-- Painel Visual Esquerdo que alterna conforme o item ativo (01 a 04) -->
+        <div class="showcase-preview">
+          <div class="missing-img-box showcase-panel is-active" data-panel="0">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span class="missing-badge">Falta imagem · Slot 10 (Etapa 01)</span>
+            <span class="missing-hint">Preview / Foto do Guia de Substituições Brasil ↔ Portugal (~440×540px)</span>
+          </div>
+          <div class="missing-img-box showcase-panel" data-panel="1">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span class="missing-badge">Falta imagem · Slot 11 (Etapa 02)</span>
+            <span class="missing-hint">Preview / Foto da Lista de Compras Semanal Pronta (~440×540px)</span>
+          </div>
+          <div class="missing-img-box showcase-panel" data-panel="2">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span class="missing-badge">Falta imagem · Slot 12 (Etapa 03)</span>
+            <span class="missing-hint">Preview interno de um dos 4 Cardápios por Refeição (~440×540px)</span>
+          </div>
+          <div class="missing-img-box showcase-panel" data-panel="3">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span class="missing-badge">Falta imagem · Slot 13 (Etapa 04)</span>
+            <span class="missing-hint">Preview das Instruções de Aplicação na Rotina em Portugal (~440×540px)</span>
+          </div>
+        </div>
+
+        <!-- Lista Interativa Direita -->
+        <div>
+          <div class="showcase-list">
+            <button type="button" class="showcase-row is-active" data-target="0">
+              <div class="showcase-row-left">
+                <span class="showcase-idx">01</span>
+                <div>
+                  <div class="showcase-title">Bônus 1 · Guia de Substituições Brasil ↔ Portugal</div>
+                  <div class="showcase-sub">Saiba exatamente o que cada item da prateleira portuguesa substitui e onde encontrar sem susto.</div>
+                </div>
+              </div>
+              <svg class="showcase-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </button>
+
+            <button type="button" class="showcase-row" data-target="1">
+              <div class="showcase-row-left">
+                <span class="showcase-idx">02</span>
+                <div>
+                  <div class="showcase-title">Bônus 2 · Lista de Compras Semanal Pronta</div>
+                  <div class="showcase-sub">Organizada e direta ao ponto para levar no celular ao supermercado e não comprar por impulso.</div>
+                </div>
+              </div>
+              <svg class="showcase-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </button>
+
+            <button type="button" class="showcase-row" data-target="2">
+              <div class="showcase-row-left">
+                <span class="showcase-idx">03</span>
+                <div>
+                  <div class="showcase-title">Os 4 Cardápios Completos por Objetivo</div>
+                  <div class="showcase-sub">Café da manhã, almoço, lanches e jantar com opções de variação para você não enjoar.</div>
+                </div>
+              </div>
+              <svg class="showcase-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </button>
+
+            <button type="button" class="showcase-row" data-target="3">
+              <div class="showcase-row-left">
+                <span class="showcase-idx">04</span>
+                <div>
+                  <div class="showcase-title">Contexto &amp; Orientações de Aplicação</div>
+                  <div class="showcase-sub">Como adaptar horários, porções gerais e escolhas do dia a dia à sua nova vida em Portugal.</div>
+                </div>
+              </div>
+              <svg class="showcase-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </button>
+          </div>
+
+          <!-- Card Escuro de Transparência -->
+          <div class="dark-secret-card">
+            <div class="dark-secret-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2L15 9l7 1-5 5 1.2 7L12 18.5 5.8 22 7 15 2 10l7-1z"/></svg>
+            </div>
+            <div>
+              <div class="dark-secret-kicker">Compromisso de Verdade</div>
+              <div class="dark-secret-title">Zero promessa milagrosa: um guia educativo real feito por nutricionista brasileira e imigrante.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="value-anchor-bar reveal">
+        <div class="value-anchor-line">
+          <span>Os 2 Bônus vendidos separadamente:</span>
+          <span class="value-strike">R$ 94,00</span>
+          <span class="gratis-pill animate-soft-pulse">GRÁTIS HOJE!!</span>
+        </div>
+        <a href="#oferta" class="cta-button">
+          <span>QUERO RECEBER TUDO ISSO!</span>
+          <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7v10H7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SEÇÃO 8: MARQUEE VERTICAL INFINITO DE DEPOIMENTOS ==================== -->
+  <section class="sec-marquee">
+    <div class="container">
+      <div class="marquee-header reveal">
+        <span class="outline-pill">Depoimentos</span>
+        <h2>Quem já usou, aprovou</h2>
+        <p>Espaço configurado com o efeito de rolagem contínua para os relatos de brasileiros em Portugal.</p>
+      </div>
+
+      <div class="marquee-grid">
+        <!-- Coluna 1 -->
+        <div class="marquee-col marquee-col--1">
+          <article class="t-card">
+            <p class="t-quote">“Cheguei em Lisboa completamente perdida no mercado. Com o Guia de Substituições parei de gastar com importados e voltei a ter rotina!”</p>
+            <div class="t-author">
+              <span class="t-avatar">MC</span>
+              <div><div class="t-name">[Depoimento Real 01]</div><div class="t-city">Lisboa, Portugal</div></div>
+            </div>
+          </article>
+          <article class="t-card">
+            <p class="t-quote">“A lista de compras semanal salvou meu tempo. Levo no celular e resolvo a semana inteira em 20 minutos sem sair do foco.”</p>
+            <div class="t-author">
+              <span class="t-avatar">FS</span>
+              <div><div class="t-name">[Depoimento Real 02]</div><div class="t-city">Porto, Portugal</div></div>
+            </div>
+          </article>
+          <article class="t-card">
+            <p class="t-quote">“Tenho intolerância à lactose e morria de medo de comer errado aqui. O cardápio Sem Lactose encaixou perfeitamente no meu dia.”</p>
+            <div class="t-author">
+              <span class="t-avatar">JR</span>
+              <div><div class="t-name">[Depoimento Real 03]</div><div class="t-city">Braga, Portugal</div></div>
+            </div>
+          </article>
+          <!-- Duplicação para loop infinito perfeito -->
+          <article class="t-card" aria-hidden="true">
+            <p class="t-quote">“Cheguei em Lisboa completamente perdida no mercado. Com o Guia de Substituições parei de gastar com importados e voltei a ter rotina!”</p>
+            <div class="t-author">
+              <span class="t-avatar">MC</span>
+              <div><div class="t-name">[Depoimento Real 01]</div><div class="t-city">Lisboa, Portugal</div></div>
+            </div>
+          </article>
+          <article class="t-card" aria-hidden="true">
+            <p class="t-quote">“A lista de compras semanal salvou meu tempo. Levo no celular e resolvo a semana inteira em 20 minutos sem sair do foco.”</p>
+            <div class="t-author">
+              <span class="t-avatar">FS</span>
+              <div><div class="t-name">[Depoimento Real 02]</div><div class="t-city">Porto, Portugal</div></div>
+            </div>
+          </article>
+          <article class="t-card" aria-hidden="true">
+            <p class="t-quote">“Tenho intolerância à lactose e morria de medo de comer errado aqui. O cardápio Sem Lactose encaixou perfeitamente no meu dia.”</p>
+            <div class="t-author">
+              <span class="t-avatar">JR</span>
+              <div><div class="t-name">[Depoimento Real 03]</div><div class="t-city">Braga, Portugal</div></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Coluna 2 -->
+        <div class="marquee-col marquee-col--2">
+          <article class="t-card">
+            <p class="t-quote">“Comecei pelo cardápio de Emagrecimento e adorei como os ingredientes são simples e com gosto de comida de verdade.”</p>
+            <div class="t-author">
+              <span class="t-avatar">AL</span>
+              <div><div class="t-name">[Depoimento Real 04]</div><div class="t-city">Coimbra, Portugal</div></div>
+            </div>
+          </article>
+          <article class="t-card">
+            <p class="t-quote">“Eu e meu marido usamos juntos: eu no Emagrecimento e ele no Ganho de Massa. Ter os 4 cardápios no mesmo acesso valeu demais.”</p>
+            <div class="t-author">
+              <span class="t-avatar">CP</span>
+              <div><div class="t-name">[Depoimento Real 05]</div><div class="t-city">Cascais, Portugal</div></div>
+            </div>
+          </article>
+          <article class="t-card">
+            <p class="t-quote">“Comprei ainda no Brasil antes de embarcar e já cheguei sabendo exatamente o que colocar no carrinho no primeiro dia.”</p>
+            <div class="t-author">
+              <span class="t-avatar">BT</span>
+              <div><div class="t-name">[Depoimento Real 06]</div><div class="t-city">Aveiro, Portugal</div></div>
+            </div>
+          </article>
+          <article class="t-card" aria-hidden="true">
+            <p class="t-quote">“Comecei pelo cardápio de Emagrecimento e adorei como os ingredientes são simples e com gosto de comida de verdade.”</p>
+            <div class="t-author">
+              <span class="t-avatar">AL</span>
+              <div><div class="t-name">[Depoimento Real 04]</div><div class="t-city">Coimbra, Portugal</div></div>
+            </div>
+          </article>
+          <article class="t-card" aria-hidden="true">
+            <p class="t-quote">“Eu e meu marido usamos juntos: eu no Emagrecimento e ele no Ganho de Massa. Ter os 4 cardápios no mesmo acesso valeu demais.”</p>
+            <div class="t-author">
+              <span class="t-avatar">CP</span>
+              <div><div class="t-name">[Depoimento Real 05]</div><div class="t-city">Cascais, Portugal</div></div>
+            </div>
+          </article>
+          <article class="t-card" aria-hidden="true">
+            <p class="t-quote">“Comprei ainda no Brasil antes de embarcar e já cheguei sabendo exatamente o que colocar no carrinho no primeiro dia.”</p>
+            <div class="t-author">
+              <span class="t-avatar">BT</span>
+              <div><div class="t-name">[Depoimento Real 06]</div><div class="t-city">Aveiro, Portugal</div></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Coluna 3 -->
+        <div class="marquee-col marquee-col--3">
+          <article class="t-card">
+            <p class="t-quote">“O cuidado da Aylana em explicar o contexto da vida aqui faz toda a diferença. Só quem é imigrante entende essa dificuldade.”</p>
+            <div class="t-author">
+              <span class="t-avatar">RM</span>
+              <div><div class="t-name">[Depoimento Real 07]</div><div class="t-city">Faro, Portugal</div></div>
+            </div>
+          </article>
+          <article class="t-card">
+            <p class="t-quote">“O PDF é super lindo, direto ao ponto e fácil de consultar no celular na hora de cozinhar.”</p>
+            <div class="t-author">
+              <span class="t-avatar">LG</span>
+              <div><div class="t-name">[Depoimento Real 08]</div><div class="t-city">Setúbal, Portugal</div></div>
+            </div>
+          </article>
+          <article class="t-card">
+            <p class="t-quote">“Finalmente encontrei opções sem glúten práticas com produtos fáceis de achar em Portugal.”</p>
+            <div class="t-author">
+              <span class="t-avatar">VN</span>
+              <div><div class="t-name">[Depoimento Real 09]</div><div class="t-city">Leiria, Portugal</div></div>
+            </div>
+          </article>
+          <article class="t-card" aria-hidden="true">
+            <p class="t-quote">“O cuidado da Aylana em explicar o contexto da vida aqui faz toda a diferença. Só quem é imigrante entende essa dificuldade.”</p>
+            <div class="t-author">
+              <span class="t-avatar">RM</span>
+              <div><div class="t-name">[Depoimento Real 07]</div><div class="t-city">Faro, Portugal</div></div>
+            </div>
+          </article>
+          <article class="t-card" aria-hidden="true">
+            <p class="t-quote">“O PDF é super lindo, direto ao ponto e fácil de consultar no celular na hora de cozinhar.”</p>
+            <div class="t-author">
+              <span class="t-avatar">LG</span>
+              <div><div class="t-name">[Depoimento Real 08]</div><div class="t-city">Setúbal, Portugal</div></div>
+            </div>
+          </article>
+          <article class="t-card" aria-hidden="true">
+            <p class="t-quote">“Finalmente encontrei opções sem glúten práticas com produtos fáceis de achar em Portugal.”</p>
+            <div class="t-author">
+              <span class="t-avatar">VN</span>
+              <div><div class="t-name">[Depoimento Real 09]</div><div class="t-city">Leiria, Portugal</div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SEÇÃO 9: OFERTA & PREÇO + CRONÔMETRO ==================== -->
+  <section class="sec-offer" id="oferta">
+    <div class="container">
+      <div class="offer-top-head reveal">
+        <h3>4 cardápios. Um objetivo.</h3>
+        <p>Uma vida mais leve em Portugal!</p>
+      </div>
+
+      <div class="offer-2col reveal">
+        <!-- Esquerda: Stack de Entregáveis -->
+        <div>
+          <h2 class="offer-stack-h2">Tudo o que você recebe garantindo hoje!</h2>
+          <p class="offer-stack-sub">Leve o pacote completo com os 4 objetivos + os 2 bônus práticos para o seu dia a dia:</p>
+
+          <ul class="offer-checklist">
+            <li>
+              <span class="mini-dot-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Cardápio Emagrecimento em Portugal <s>R$ 67</s></span>
+            </li>
+            <li>
+              <span class="mini-dot-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Cardápio Ganho de Massa em Portugal <s>R$ 67</s></span>
+            </li>
+            <li>
+              <span class="mini-dot-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Cardápio Sem Lactose em Portugal <s>R$ 57</s></span>
+            </li>
+            <li>
+              <span class="mini-dot-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Cardápio Sem Glúten em Portugal <s>R$ 57</s></span>
+            </li>
+            <li>
+              <span class="mini-dot-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Bônus 1: Guia de Substituições BR ↔ PT <s>R$ 57</s></span>
+            </li>
+            <li>
+              <span class="mini-dot-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Bônus 2: Lista de Compras Semanal <s>R$ 37</s></span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Direita: Card Gradiente com Cantoneiras + Timer -->
+        <div class="pricing-card">
+          <div class="price-from">Oferta de lançamento por apenas</div>
+          <div class="price-giant">R$ 97,00</div>
+          <div class="price-cash">pagamento único · acesso imediato e vitalício em PDF</div>
+
+          <a href="#checkout-pendente" class="cta-button">
+            <span>QUERO MEUS CARDÁPIOS AGORA!</span>
+            <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7v10H7"/></svg>
+          </a>
+
+          <div class="price-daily">Mais barato que uma única compra errada no mercado!</div>
+
+          <div class="payment-pills">
+            <span class="pay-tag">PIX</span>
+            <span class="pay-tag">VISA</span>
+            <span class="pay-tag">MASTERCARD</span>
+            <span class="pay-tag">AMEX</span>
+            <span class="pay-tag">PAYPAL</span>
+            <span class="pay-tag">COMPRA 100% SEGURA</span>
+          </div>
+
+          <div class="timer-box">
+            <div class="timer-title">CONDIÇÃO DE LANÇAMENTO ENCERRA EM:</div>
+            <div class="timer-grid" aria-live="polite">
+              <div class="timer-cell"><strong id="t-hrs">02</strong><span>hrs</span></div>
+              <div class="timer-cell"><strong id="t-min">47</strong><span>min</span></div>
+              <div class="timer-cell"><strong id="t-sec">35</strong><span>seg</span></div>
+            </div>
+            <p class="timer-note">
+              Acesso enviado automaticamente para o seu e-mail assim que o pagamento for confirmado.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SEÇÃO 10: TRUST STRIP #2 + GARANTIA ==================== -->
+  <div class="trust-strip-wrap reveal">
+    <div class="trust-strip">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 6 6 .9-4.5 4.3 1.1 6.3L12 16.5 6.4 19.5l1.1-6.3L3 8.9 9 8z"/></svg>
+        <span>Material Educativo</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Compra Segura</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Satisfação Garantida</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Privacidade Protegida</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        <span>7 Dias de Garantia</span>
+      </div>
+    </div>
+
+    <p class="guarantee-text">
+      Sua compra é <span>100% segura</span> e protegida pela <span>Garantia Incondicional de 7 dias</span>. Acesse os 4 cardápios e os bônus: se sentir que o material não é para o seu momento, basta solicitar o reembolso integral sem perguntas.
+    </p>
+  </div>
+
+  <!-- ==================== SEÇÃO 11: BIO AYLANA MAMEDE (GLASSMORPHISM) ==================== -->
+  <section class="sec-bio">
+    <div class="container">
+      <div class="bio-stage reveal">
+        <div class="bio-glass-card">
+          <h2>Aylana Mamede</h2>
+          <p>
+            <strong>Nutricionista há quase 9 anos</strong>, hoje vivo em Portugal pela segunda vez — e sei na pele como é chegar aqui sem reconhecer o que comprar no supermercado, com medo de perder todo o progresso da dieta no meio de tantas mudanças ao mesmo tempo.
+          </p>
+          <p>
+            Foi exatamente dessa vivência como <strong>brasileira e imigrante</strong> que nasceu o <strong>Nutrição Sem Fronteiras</strong>: o guia prático que eu gostaria de ter recebido na minha primeira semana em solo português.
+          </p>
+          <p>
+            Atualmente também curso <strong>mestrado em Portugal</strong>, unindo experiência clínica, atualização científica e a vida real de quem faz compras nos mesmos mercados que você.
+          </p>
+        </div>
+
+        <div class="bio-photo-wrap">
+          <div class="missing-img-box bio-photo-slot">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span class="missing-badge">Falta imagem · Slot 14</span>
+            <span class="missing-hint">Foto da Aylana para a seção "Quem te acompanha" (~520×460px)</span>
+          </div>
+
+          <div class="insta-float-chip">
+            <img src="assets/simbolo-verde-escuro.png" alt="" />
+            <span>@nutriaylanamamede</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SEÇÃO 12: FAQ ACCORDION INTERATIVO ==================== -->
+  <section class="sec-faq">
+    <div class="container">
+      <div class="faq-grid reveal">
+        <!-- Slot 15: Foto Vertical FAQ -->
+        <div class="missing-img-box faq-photo-slot">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span class="missing-badge">Falta imagem · Slot 15</span>
+          <span class="missing-hint">Foto vertical da Aylana trabalhando / anotando (~480×700px)</span>
+        </div>
+
+        <div>
+          <h2 class="faq-h2">Perguntas Frequentes</h2>
+
+          <div class="faq-list" id="faq-list">
+            <!-- Item 1 (aberto por padrão) -->
+            <div class="faq-item is-open">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span class="faq-q-left">
+                  <span class="faq-icon-circle"><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+                  <span class="faq-question">O material atende quem tem restrições alimentares?</span>
+                </span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer" style="max-height: 220px;">
+                <div class="faq-answer-inner">
+                  Sim! Você recebe acesso aos 4 cardápios completos: Emagrecimento, Ganho de Massa, Sem Lactose e Sem Glúten, todos pensados com alimentos disponíveis nos mercados de Portugal.
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span class="faq-q-left">
+                  <span class="faq-icon-circle"><svg viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg></span>
+                  <span class="faq-question">Vou encontrar os ingredientes facilmente em Portugal?</span>
+                </span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Com certeza. Todo o guia foi construído para o supermercado português comum e acompanha o Guia de Substituições Brasil ↔ Portugal para você nunca depender de produtos importados caros.
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span class="faq-q-left">
+                  <span class="faq-icon-circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+                  <span class="faq-question">Isso substitui uma consulta individual com nutricionista?</span>
+                </span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Não — falamos isso com total transparência. Este é um material educativo com cardápios de orientação geral. Se você possui condições clínicas específicas, o ideal é somá-lo a um acompanhamento individualizado.
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span class="faq-q-left">
+                  <span class="faq-icon-circle"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>
+                  <span class="faq-question">Posso consultar os cardápios e a lista direto no celular?</span>
+                </span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Sim! Os arquivos são entregues em PDF diagramado, prontos para abrir no celular (inclusive durante as compras no mercado), no tablet, no computador ou imprimir se preferir.
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span class="faq-q-left">
+                  <span class="faq-icon-circle"><svg viewBox="0 0 24 24"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg></span>
+                  <span class="faq-question">Por quanto tempo terei acesso ao material?</span>
+                </span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  O pagamento é único e o seu acesso ao PDF baixado é vitalício — você guarda com você para consultar sempre que precisar ajustar sua rotina.
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span class="faq-q-left">
+                  <span class="faq-icon-circle"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                  <span class="faq-question">Como funciona a garantia de 7 dias?</span>
+                </span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Você tem 7 dias corridos após a compra para abrir e avaliar todo o material. Se não fizer sentido para você, basta solicitar o reembolso na plataforma e devolvemos 100% do valor.
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 7 -->
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span class="faq-q-left">
+                  <span class="faq-icon-circle"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+                  <span class="faq-question">Ainda estou no Brasil, vale a pena garantir antes de viajar?</span>
+                </span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  É o melhor cenário! Você já desembarca em Portugal sabendo exatamente o que colocar no carrinho na sua primeira ida ao supermercado, evitando sustos e gastos desnecessários.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="#oferta" class="cta-button">
+            <span>QUERO GARANTIR MEU ACESSO AGORA!</span>
+            <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7v10H7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SEÇÃO 13: FOOTER ==================== -->
+  <footer>
+    <div class="footer-bar">
+      <div class="footer-bar-inner">
+        <img src="assets/logo-branco.png" alt="Aylana Mamede" />
+        <span>• © 2026 Nutricionista (@nutriaylanamamede)</span>
+      </div>
+    </div>
+    <p class="footer-sub">
+      Este material tem caráter educacional e informativo. Os cardápios trazem orientações gerais e não substituem consulta individualizada com nutricionista ou médico. Resultados variam de pessoa para pessoa.
+    </p>
+  </footer>
+
+  <!-- ==================== SCRIPTS DE INTERAÇÃO (SCROLL REVEAL, CARROSSEL, SHOWCASE, FAQ, TIMER) ==================== -->
+  <script>
+    // 1. Scroll Reveal seguro (anima ao entrar na tela e nunca esconde elementos já visíveis)
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-ready');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.02, rootMargin: '0px 0px -20px 0px' });
+      revealEls.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) {
+          el.classList.add('is-visible');
+        } else {
+          io.observe(el);
+        }
+      });
+    }
+
+    // 2. Carrossel 3-Up (1-Up no Mobile)
+    const track = document.getElementById('car-track');
+    const slides = track.children;
+    let carIndex = 0;
+    function visibleCount() {
+      return window.innerWidth < 1024 ? 1 : 3;
+    }
+    function updateCarousel() {
+      const maxIdx = Math.max(0, slides.length - visibleCount());
+      if (carIndex > maxIdx) carIndex = 0;
+      if (carIndex < 0) carIndex = maxIdx;
+      const slideWidth = slides[0].getBoundingClientRect().width + 20;
+      track.style.transform = `translateX(-${carIndex * slideWidth}px)`;
+    }
+    document.getElementById('car-next').addEventListener('click', () => {
+      carIndex++;
+      updateCarousel();
+    });
+    document.getElementById('car-prev').addEventListener('click', () => {
+      carIndex--;
+      updateCarousel();
+    });
+    window.addEventListener('resize', updateCarousel);
+
+    // 3. Showcase Interativo (Hover / Click troca imagem da esquerda 01..04)
+    const rows = document.querySelectorAll('.showcase-row');
+    const panels = document.querySelectorAll('.showcase-panel');
+    function activateRow(idx) {
+      rows.forEach((r, i) => r.classList.toggle('is-active', i === idx));
+      panels.forEach((p, i) => p.classList.toggle('is-active', i === idx));
+    }
+    rows.forEach((row) => {
+      const idx = Number(row.dataset.target);
+      row.addEventListener('mouseenter', () => activateRow(idx));
+      row.addEventListener('click', () => activateRow(idx));
+    });
+
+    // 4. FAQ Accordion (Single-open com transição suave e ícone +/-)
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach((item) => {
+      const btn = item.querySelector('.faq-trigger');
+      const ans = item.querySelector('.faq-answer');
+      btn.addEventListener('click', () => {
+        const wasOpen = item.classList.contains('is-open');
+        faqItems.forEach((other) => {
+          other.classList.remove('is-open');
+          other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+          other.querySelector('.faq-answer').style.maxHeight = '0px';
+        });
+        if (!wasOpen) {
+          item.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+          ans.style.maxHeight = ans.scrollHeight + 'px';
+        }
+      });
+    });
+
+    // 5. Cronômetro Regressivo ao Vivo (hrs : min : seg)
+    let remaining = (2 * 3600) + (47 * 60) + 35;
+    const elH = document.getElementById('t-hrs');
+    const elM = document.getElementById('t-min');
+    const elS = document.getElementById('t-sec');
+    setInterval(() => {
+      remaining = remaining > 0 ? remaining - 1 : (2 * 3600) + (47 * 60) + 35;
+      const h = String(Math.floor(remaining / 3600)).padStart(2, '0');
+      const m = String(Math.floor((remaining % 3600) / 60)).padStart(2, '0');
+      const s = String(remaining % 60).padStart(2, '0');
+      elH.textContent = h;
+      elM.textContent = m;
+      elS.textContent = s;
+    }, 1000);
+  </script>
+</body>
+</html>
