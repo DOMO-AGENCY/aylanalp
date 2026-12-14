@@ -1021,19 +1021,19 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
-      height: 560px;
+      height: 680px;
       overflow: hidden;
-      mask-image: linear-gradient(transparent, black 16%, black 84%, transparent);
-      -webkit-mask-image: linear-gradient(transparent, black 16%, black 84%, transparent);
+      mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
+      -webkit-mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
     }
     .marquee-col {
       display: flex;
       flex-direction: column;
       gap: 22px;
     }
-    .marquee-col--1 { animation: marquee-up 28s linear infinite; }
-    .marquee-col--2 { animation: marquee-up-slow 34s linear infinite; }
-    .marquee-col--3 { animation: marquee-up 31s linear infinite; }
+    .marquee-col--1 { animation: marquee-up 34s linear infinite; }
+    .marquee-col--2 { animation: marquee-up-slow 40s linear infinite; }
+    .marquee-col--3 { animation: marquee-up 37s linear infinite; }
     .marquee-grid:hover .marquee-col { animation-play-state: paused; }
 
     .t-card {
@@ -1041,7 +1041,25 @@
       border-radius: 22px;
       border: 1px solid rgba(38, 84, 36, 0.12);
       box-shadow: 0 18px 40px -24px rgba(15, 42, 15, 0.22);
-      padding: 26px;
+      padding: 20px;
+    }
+    .t-review-slot {
+      width: 100%;
+      height: 150px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      padding: 12px;
+    }
+    .t-review-slot svg {
+      width: 22px;
+      height: 22px;
+    }
+    .t-review-slot .missing-badge {
+      font-size: 11px;
+      padding: 4px 11px;
+    }
+    .t-review-slot .missing-hint {
+      font-size: 11px;
     }
     .t-quote {
       font-size: 18px;
@@ -2014,6 +2032,11 @@
         <!-- Coluna 1 -->
         <div class="marquee-col marquee-col--1">
           <article class="t-card">
+            <div class="missing-img-box t-review-slot">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Review 01</span>
+              <span class="missing-hint">Print / foto do review 01</span>
+            </div>
             <p class="t-quote">“Cheguei em Lisboa completamente perdida no mercado. Com o Guia de Substituições parei de gastar com importados e voltei a ter rotina!”</p>
             <div class="t-author">
               <span class="t-avatar">MC</span>
@@ -2021,6 +2044,11 @@
             </div>
           </article>
           <article class="t-card">
+            <div class="missing-img-box t-review-slot">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Review 02</span>
+              <span class="missing-hint">Print / foto do review 02</span>
+            </div>
             <p class="t-quote">“A lista de compras semanal salvou meu tempo. Levo no celular e resolvo a semana inteira em 20 minutos sem sair do foco.”</p>
             <div class="t-author">
               <span class="t-avatar">FS</span>
@@ -2028,6 +2056,11 @@
             </div>
           </article>
           <article class="t-card">
+            <div class="missing-img-box t-review-slot">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Review 03</span>
+              <span class="missing-hint">Print / foto do review 03</span>
+            </div>
             <p class="t-quote">“Tenho intolerância à lactose e morria de medo de comer errado aqui. O cardápio Sem Lactose encaixou perfeitamente no meu dia.”</p>
             <div class="t-author">
               <span class="t-avatar">JR</span>
@@ -2036,6 +2069,11 @@
           </article>
           <!-- Duplicação para loop infinito perfeito -->
           <article class="t-card" aria-hidden="true">
+            <div class="missing-img-box t-review-slot">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Review 01</span>
+              <span class="missing-hint">Print / foto do review 01</span>
+            </div>
             <p class="t-quote">“Cheguei em Lisboa completamente perdida no mercado. Com o Guia de Substituições parei de gastar com importados e voltei a ter rotina!”</p>
             <div class="t-author">
               <span class="t-avatar">MC</span>
@@ -2043,6 +2081,11 @@
             </div>
           </article>
           <article class="t-card" aria-hidden="true">
+            <div class="missing-img-box t-review-slot">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Review 02</span>
+              <span class="missing-hint">Print / foto do review 02</span>
+            </div>
             <p class="t-quote">“A lista de compras semanal salvou meu tempo. Levo no celular e resolvo a semana inteira em 20 minutos sem sair do foco.”</p>
             <div class="t-author">
               <span class="t-avatar">FS</span>
@@ -2050,6 +2093,11 @@
             </div>
           </article>
           <article class="t-card" aria-hidden="true">
+            <div class="missing-img-box t-review-slot">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Review 03</span>
+              <span class="missing-hint">Print / foto do review 03</span>
+            </div>
             <p class="t-quote">“Tenho intolerância à lactose e morria de medo de comer errado aqui. O cardápio Sem Lactose encaixou perfeitamente no meu dia.”</p>
             <div class="t-author">
               <span class="t-avatar">JR</span>
@@ -2061,6 +2109,11 @@
         <!-- Coluna 2 -->
         <div class="marquee-col marquee-col--2">
           <article class="t-card">
+            <div class="missing-img-box t-review-slot">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Review 04</span>
+              <span class="missing-hint">Print / foto do review 04</span>
+            </div>
             <p class="t-quote">“Comecei pelo cardápio de Emagrecimento e adorei como os ingredientes são simples e com gosto de comida de verdade.”</p>
             <div class="t-author">
               <span class="t-avatar">AL</span>
@@ -2068,6 +2121,11 @@
             </div>
           </article>
           <article class="t-card">
+            <div class="missing-img-box t-review-slot">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Review 05</span>
+              <span class="missing-hint">Print / foto do review 05</span>
+            </div>
             <p class="t-quote">“Eu e meu marido usamos juntos: eu no Emagrecimento e ele no Ganho de Massa. Ter os 4 cardápios no mesmo acesso valeu demais.”</p>
             <div class="t-author">
               <span class="t-avatar">CP</span>
@@ -2075,6 +2133,11 @@
             </div>
           </article>
           <article class="t-card">
+            <div class="missing-img-box t-review-slot">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Review 06</span>
+              <span class="missing-hint">Print / foto do review 06</span>
+            </div>
             <p class="t-quote">“Comprei ainda no Brasil antes de embarcar e já cheguei sabendo exatamente o que colocar no carrinho no primeiro dia.”</p>
             <div class="t-author">
               <span class="t-avatar">BT</span>
@@ -2082,6 +2145,11 @@
             </div>
           </article>
           <article class="t-card" aria-hidden="true">
+            <div class="missing-img-box t-review-slot">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Review 04</span>
+              <span class="missing-hint">Print / foto do review 04</span>
+            </div>
             <p class="t-quote">“Comecei pelo cardápio de Emagrecimento e adorei como os ingredientes são simples e com gosto de comida de verdade.”</p>
             <div class="t-author">
               <span class="t-avatar">AL</span>
@@ -2089,6 +2157,11 @@
             </div>
           </article>
           <article class="t-card" aria-hidden="true">
+            <div class="missing-img-box t-review-slot">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Review 05</span>
+              <span class="missing-hint">Print / foto do review 05</span>
+            </div>
             <p class="t-quote">“Eu e meu marido usamos juntos: eu no Emagrecimento e ele no Ganho de Massa. Ter os 4 cardápios no mesmo acesso valeu demais.”</p>
             <div class="t-author">
               <span class="t-avatar">CP</span>
@@ -2096,6 +2169,11 @@
             </div>
           </article>
           <article class="t-card" aria-hidden="true">
+            <div class="missing-img-box t-review-slot">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Review 06</span>
+              <span class="missing-hint">Print / foto do review 06</span>
+            </div>
             <p class="t-quote">“Comprei ainda no Brasil antes de embarcar e já cheguei sabendo exatamente o que colocar no carrinho no primeiro dia.”</p>
             <div class="t-author">
               <span class="t-avatar">BT</span>
@@ -2107,6 +2185,11 @@
         <!-- Coluna 3 -->
         <div class="marquee-col marquee-col--3">
           <article class="t-card">
+            <div class="missing-img-box t-review-slot">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Review 07</span>
+              <span class="missing-hint">Print / foto do review 07</span>
+            </div>
             <p class="t-quote">“O cuidado da Aylana em explicar o contexto da vida aqui faz toda a diferença. Só quem é imigrante entende essa dificuldade.”</p>
             <div class="t-author">
               <span class="t-avatar">RM</span>
@@ -2114,6 +2197,11 @@
             </div>
           </article>
           <article class="t-card">
+            <div class="missing-img-box t-review-slot">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Review 08</span>
+              <span class="missing-hint">Print / foto do review 08</span>
+            </div>
             <p class="t-quote">“O PDF é super lindo, direto ao ponto e fácil de consultar no celular na hora de cozinhar.”</p>
             <div class="t-author">
               <span class="t-avatar">LG</span>
@@ -2121,6 +2209,11 @@
             </div>
           </article>
           <article class="t-card">
+            <div class="missing-img-box t-review-slot">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Review 09</span>
+              <span class="missing-hint">Print / foto do review 09</span>
+            </div>
             <p class="t-quote">“Finalmente encontrei opções sem glúten práticas com produtos fáceis de achar em Portugal.”</p>
             <div class="t-author">
               <span class="t-avatar">VN</span>
@@ -2128,6 +2221,11 @@
             </div>
           </article>
           <article class="t-card" aria-hidden="true">
+            <div class="missing-img-box t-review-slot">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Review 07</span>
+              <span class="missing-hint">Print / foto do review 07</span>
+            </div>
             <p class="t-quote">“O cuidado da Aylana em explicar o contexto da vida aqui faz toda a diferença. Só quem é imigrante entende essa dificuldade.”</p>
             <div class="t-author">
               <span class="t-avatar">RM</span>
@@ -2135,6 +2233,11 @@
             </div>
           </article>
           <article class="t-card" aria-hidden="true">
+            <div class="missing-img-box t-review-slot">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Review 08</span>
+              <span class="missing-hint">Print / foto do review 08</span>
+            </div>
             <p class="t-quote">“O PDF é super lindo, direto ao ponto e fácil de consultar no celular na hora de cozinhar.”</p>
             <div class="t-author">
               <span class="t-avatar">LG</span>
@@ -2142,6 +2245,11 @@
             </div>
           </article>
           <article class="t-card" aria-hidden="true">
+            <div class="missing-img-box t-review-slot">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span class="missing-badge">Falta imagem · Review 09</span>
+              <span class="missing-hint">Print / foto do review 09</span>
+            </div>
             <p class="t-quote">“Finalmente encontrei opções sem glúten práticas com produtos fáceis de achar em Portugal.”</p>
             <div class="t-author">
               <span class="t-avatar">VN</span>
