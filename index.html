@@ -672,7 +672,19 @@
       flex: 0 0 calc((100% - 40px) / 3);
       height: 400px;
       border-radius: 18px;
+      overflow: hidden;
       box-shadow: 0 22px 50px -28px rgba(15, 42, 15, 0.28);
+      background: #EAECE7;
+    }
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .carousel-slide:hover img {
+      transform: scale(1.04);
     }
     .carousel-nav {
       position: absolute;
@@ -1334,10 +1346,21 @@
       display: flex;
       flex-direction: column;
     }
-    .bio-photo-slot {
+    .bio-photo-frame {
       flex: 1;
-      min-height: 430px;
-      background: rgba(255, 255, 255, 0.55);
+      min-height: 440px;
+      max-height: 540px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 50px -22px rgba(15, 42, 15, 0.30);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+    }
+    .bio-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
     }
     .insta-float-chip {
       position: absolute;
@@ -1373,8 +1396,19 @@
       max-width: 1120px;
       margin: 0 auto;
     }
-    .faq-photo-slot {
-      height: 680px;
+    .faq-photo-frame {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid rgba(47, 104, 43, 0.25);
+      box-shadow: 0 28px 60px -28px rgba(15, 42, 15, 0.28);
+      background: #EAECE7;
+    }
+    .faq-photo-frame img {
+      width: 100%;
+      height: 660px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
     }
     .faq-h2 {
       font-family: var(--font-serif);
@@ -1537,7 +1571,7 @@
       .marquee-col--2, .marquee-col--3 { display: none; }
       .bio-stage { padding: 24px; }
       .bio-glass-card { padding: 26px 22px; }
-      .faq-photo-slot { height: 380px; }
+      .faq-photo-frame img { height: 420px; }
       .price-giant { font-size: 58px; }
       .offer-top-head h3 { font-size: 34px; }
       .offer-top-head p { font-size: 26px; }
@@ -1807,28 +1841,32 @@
 
         <div class="carousel-viewport">
           <div class="carousel-track" id="car-track">
-            <div class="missing-img-box carousel-slide">
-              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              <span class="missing-badge">Falta imagem · Slot 05</span>
-              <span class="missing-hint">Foto 1 do Carrossel (Prato / rotina da Aylana em Portugal · 400×425px)</span>
+            <div class="carousel-slide">
+              <img src="assets/receita-01.jpeg" alt="Receita saudável do Pack — 01" loading="lazy" />
             </div>
-
-            <div class="missing-img-box carousel-slide">
-              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              <span class="missing-badge">Falta imagem · Slot 06</span>
-              <span class="missing-hint">Foto 2 do Carrossel (Refeição / compras no mercado português · 400×425px)</span>
+            <div class="carousel-slide">
+              <img src="assets/receita-02.jpeg" alt="Receita saudável do Pack — 02" loading="lazy" />
             </div>
-
-            <div class="missing-img-box carousel-slide">
-              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              <span class="missing-badge">Falta imagem · Slot 07</span>
-              <span class="missing-hint">Foto 3 do Carrossel (Lanche / opção sem lactose ou sem glúten · 400×425px)</span>
+            <div class="carousel-slide">
+              <img src="assets/receita-03.jpeg" alt="Receita saudável do Pack — 03" loading="lazy" />
             </div>
-
-            <div class="missing-img-box carousel-slide">
-              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              <span class="missing-badge">Falta imagem · Slot 08</span>
-              <span class="missing-hint">Foto 4 do Carrossel (Preparação prática do cardápio · 400×425px)</span>
+            <div class="carousel-slide">
+              <img src="assets/receita-04.jpeg" alt="Receita saudável do Pack — 04" loading="lazy" />
+            </div>
+            <div class="carousel-slide">
+              <img src="assets/receita-05.jpeg" alt="Receita saudável do Pack — 05" loading="lazy" />
+            </div>
+            <div class="carousel-slide">
+              <img src="assets/receita-06.jpeg" alt="Receita saudável do Pack — 06" loading="lazy" />
+            </div>
+            <div class="carousel-slide">
+              <img src="assets/receita-07.jpeg" alt="Receita saudável do Pack — 07" loading="lazy" />
+            </div>
+            <div class="carousel-slide">
+              <img src="assets/receita-08.jpeg" alt="Receita saudável do Pack — 08" loading="lazy" />
+            </div>
+            <div class="carousel-slide">
+              <img src="assets/receita-09.jpeg" alt="Receita saudável do Pack — 09" loading="lazy" />
             </div>
           </div>
         </div>
@@ -2385,10 +2423,8 @@
         </div>
 
         <div class="bio-photo-wrap">
-          <div class="missing-img-box bio-photo-slot">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-            <span class="missing-badge">Falta imagem · Slot 14</span>
-            <span class="missing-hint">Foto da Aylana para a seção "Quem te acompanha" (~520×460px)</span>
+          <div class="bio-photo-frame">
+            <img src="assets/slot-14-portugal.jpeg" alt="Aylana Mamede em Portugal" loading="lazy" />
           </div>
 
           <div class="insta-float-chip">
@@ -2404,11 +2440,9 @@
   <section class="sec-faq">
     <div class="container">
       <div class="faq-grid reveal">
-        <!-- Slot 15: Foto Vertical FAQ -->
-        <div class="missing-img-box faq-photo-slot">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <span class="missing-badge">Falta imagem · Slot 15</span>
-          <span class="missing-hint">Foto vertical da Aylana trabalhando / anotando (~480×700px)</span>
+        <!-- Slot 15: Foto Apresentação FAQ -->
+        <div class="faq-photo-frame">
+          <img src="assets/slot-15-apresentacao.jpeg" alt="Aylana Mamede — Nutricionista" loading="lazy" />
         </div>
 
         <div>
